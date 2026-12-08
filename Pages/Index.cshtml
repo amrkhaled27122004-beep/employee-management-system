@@ -1,0 +1,48 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<div class="text-center my-4">
+    <h1 class="display-4 fw-bold">نظام إدارة الموظفين</h1>
+    <p class="lead text-muted">مرحباً بك في لوحة التحكم الخاصة بإدارة الموظفين والأقسام</p>
+</div>
+
+<div class="row mt-5 g-4">
+    <!-- كارت الموظفين -->
+    <div class="col-md-4">
+        <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body py-4">
+                <div class="display-4 text-primary mb-2">👥</div>
+                <h4 class="card-title">إدارة الموظفين</h4>
+                <p class="card-text text-muted">عرض، إضافة، تعديل، وحذف بيانات الموظفين.</p>
+                <a asp-page="/Employees/Index" class="btn btn-primary w-100 mt-2">الانتقال للموظفين</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- كارت الأقسام -->
+    <div class="col-md-4">
+        <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body py-4">
+                <div class="display-4 text-success mb-2">🏢</div>
+                <h4 class="card-title">الأقسام</h4>
+                <p class="card-text text-muted">إدارة أجهزة وأقسام الشركة المختلفة.</p>
+                <a asp-page="/Departments/Index" class="btn btn-success w-100 mt-2">الانتقال للأقسام</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- كارت المسميات الوظيفية -->
+    <div class="col-md-4">
+        <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body py-4">
+                <div class="display-4 text-warning mb-2">💼</div>
+                <h4 class="card-title">المسميات الوظيفية</h4>
+                <p class="card-text text-muted">إدارة الوظائف والرتب داخل المؤسسة.</p>
+                <a asp-page="/JobTitles/Index" class="btn btn-warning w-100 mt-2">الانتقال للمسميات</a>
+            </div>
+        </div>
+    </div>
+</div>

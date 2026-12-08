@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Local settings
+appsettings.Local.json
+
+# Uploaded files (created at runtime); the background images below are kept
+wwwroot/images/*.jpg
+wwwroot/images/*.jpeg
+wwwroot/images/*.png
+!wwwroot/images/bg-home.png
+!wwwroot/images/bg-employees.jpg
+!wwwroot/images/bg-departments.jpg

@@ -1,0 +1,30 @@
+@page
+@model EmployeeManagement.Pages.Employees.DeleteModel
+@{
+    ViewData["Title"] = "حذف موظف";
+}
+
+<h3 class="text-danger">هل أنت تأكد من رغبتك في حذف هذا الموظف؟</h3>
+<hr />
+
+<div class="card p-3 col-md-6">
+    <dl class="row">
+        <dt class="col-sm-4">الاسم بالكامل:</dt>
+        <dd class="col-sm-8">@Model.Employee.FullName</dd>
+
+        <dt class="col-sm-4">البريد الإلكتروني:</dt>
+        <dd class="col-sm-8">@Model.Employee.Email</dd>
+
+        <dt class="col-sm-4">القسم:</dt>
+        <dd class="col-sm-8">@Model.Employee.Department?.Name</dd>
+
+        <dt class="col-sm-4">المسمى الوظيفي:</dt>
+        <dd class="col-sm-8">@Model.Employee.JobTitle?.Title</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Employee.Id" />
+        <button type="submit" class="btn btn-danger">تأكيد الحذف</button>
+        <a asp-page="./Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

@@ -1,0 +1,84 @@
+@page
+@model EmployeeManagement.Pages.Employees.DetailsModel
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container mt-4">
+    <h1 class="text-white mb-4">تفاصيل الموظف</h1>
+
+    <div class="card bg-dark text-white p-4 shadow-sm border-0">
+        <dl class="row">
+            <!-- الصورة الشخصية -->
+            @if (!string.IsNullOrEmpty(Model.Employee.ProfileImagePath))
+            {
+                <dt class="col-sm-3 mb-3">الصورة الشخصية</dt>
+                <dd class="col-sm-9 mb-3">
+                    <img src="~/images/@Model.Employee.ProfileImagePath" class="rounded-circle" width="120" height="120" style="object-fit: cover;" alt="Profile Image" />
+                </dd>
+            }
+
+            <!-- الاسم الكامل -->
+            <dt class="col-sm-3">
+                الاسم الكامل
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Employee.FullName)
+            </dd>
+
+            <!-- البريد الإلكتروني -->
+            <dt class="col-sm-3">
+                البريد الإلكتروني
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Employee.Email)
+            </dd>
+
+            <!-- رقم الهاتف -->
+            <dt class="col-sm-3">
+                رقم الهاتف
+            </dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrEmpty(Model.Employee.PhoneNumber) ? "-" : Model.Employee.PhoneNumber)
+            </dd>
+
+            <!-- تاريخ التعيين -->
+            <dt class="col-sm-3">
+                تاريخ التعيين
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Employee.HireDate?.ToString("yyyy-MM-dd") ?? "-")
+            </dd>
+
+            <!-- الراتب -->
+            <dt class="col-sm-3">
+                الراتب
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Employee.Salary.ToString("C")
+            </dd>
+
+            <!-- القسم -->
+            <dt class="col-sm-3">
+                القسم
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Employee.Department?.Name ?? "-")
+            </dd>
+
+            <!-- المسمى الوظيفي -->
+            <dt class="col-sm-3">
+                المسمى الوظيفي
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Employee.JobTitle?.Title ?? "-")
+            </dd>
+        </dl>
+    </div>
+
+    <div class="mt-4">
+        <a asp-page="./Edit" asp-route-id="@Model.Employee.Id" class="btn btn-warning me-2">تعديل</a>
+        <a asp-page="./Index" class="btn btn-secondary">العودة للقائمة</a>
+    </div>
+</div>

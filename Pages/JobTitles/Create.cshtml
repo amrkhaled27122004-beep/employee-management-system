@@ -1,0 +1,26 @@
+@page
+@model EmployeeManagement.Pages.JobTitles.CreateModel
+@{
+    ViewData["Title"] = "إضافة مسمى وظيفي جديد";
+}
+
+<h2 class="mb-4">إضافة مسمى وظيفي جديد</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="JobTitle.Title" class="form-label">المسمى الوظيفي</label>
+                <input asp-for="JobTitle.Title" class="form-content form-control" />
+                <span asp-validation-for="JobTitle.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">حفظ</button>
+                <a asp-page="./Index" class="btn btn-secondary">إلغاء</a>
+            </div>
+        </form>
+    </div>
+</div>

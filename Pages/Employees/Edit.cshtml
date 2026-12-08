@@ -1,0 +1,119 @@
+@page
+@model EmployeeManagement.Pages.Employees.EditModel
+
+@{
+    ViewData["Title"] = "تعديل بيانات موظف";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-white">تعديل بيانات الموظف</h2>
+    <hr class="text-white" />
+
+    <div class="card shadow-sm border-0 bg-dark text-white">
+        <div class="card-body p-4">
+            <form method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Hidden Fields -->
+                <input type="hidden" asp-for="Employee.Id" />
+
+                <div class="row g-3">
+                    <!-- FullName -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.FullName" class="form-label fw-bold">الاسم بالكامل</label>
+                        <input asp-for="Employee.FullName" class="form-control" />
+                        <span asp-validation-for="Employee.FullName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.Email" class="form-label fw-bold">البريد الإلكتروني</label>
+                        <input asp-for="Employee.Email" class="form-control" type="email" />
+                        <span asp-validation-for="Employee.Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- PhoneNumber -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.PhoneNumber" class="form-label fw-bold">رقم الهاتف</label>
+                        <input asp-for="Employee.PhoneNumber" class="form-control" />
+                        <span asp-validation-for="Employee.PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <!-- HireDate -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.HireDate" class="form-label fw-bold">تاريخ التعيين</label>
+                        <input asp-for="Employee.HireDate" class="form-control" type="date" />
+                        <span asp-validation-for="Employee.HireDate" class="text-danger"></span>
+                    </div>
+
+                    <!-- Salary -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.Salary" class="form-label fw-bold">الراتب</label>
+                        <input asp-for="Employee.Salary" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="Employee.Salary" class="text-danger"></span>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.DepartmentId" class="form-label fw-bold">القسم</label>
+                        <select asp-for="Employee.DepartmentId" asp-items="Model.DepartmentList" class="form-select">
+                            <option value="">-- اختر القسم --</option>
+                        </select>
+                        <span asp-validation-for="Employee.DepartmentId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Job Title -->
+                    <div class="col-md-6">
+                        <label asp-for="Employee.JobTitleId" class="form-label fw-bold">المسمى الوظيفي</label>
+                        <select asp-for="Employee.JobTitleId" asp-items="Model.JobTitleList" class="form-select">
+                            <option value="">-- اختر المسمى الوظيفي --</option>
+                        </select>
+                        <span asp-validation-for="Employee.JobTitleId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Photo Management -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">الصورة الشخصية الحالية</label>
+                        @if (!string.IsNullOrEmpty(Model.Employee.ProfileImagePath))
+                        {
+                            <div class="mb-2 d-flex align-items-center gap-3">
+                                <img src="~/images/@Model.Employee.ProfileImagePath" 
+                                     asp-append-version="true" 
+                                     width="80" 
+                                     height="80" 
+                                     class="rounded shadow-sm" 
+                                     style="object-fit: cover;" 
+                                     alt="Profile Image" />
+
+                                <div class="form-check text-danger">
+                                    <input class="form-check-input" type="checkbox" asp-for="DeleteImage" id="deleteImageCheck" />
+                                    <label class="form-check-label fw-bold" for="deleteImageCheck">
+                                        حذف الصورة الحالية
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted small">لا توجد صورة حالية لهذا الموظف</p>
+                        }
+
+                        <label asp-for="UploadImage" class="form-label fw-bold mt-2">تغيير الصورة / رفع صورة جديدة</label>
+                        <input asp-for="UploadImage" type="file" class="form-control" accept="image/*" />
+                        <span asp-validation-for="UploadImage" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-warning px-4 me-2">حفظ التعديلات</button>
+                    <a asp-page="./Index" class="btn btn-secondary px-4">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

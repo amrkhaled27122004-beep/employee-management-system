@@ -1,0 +1,125 @@
+@page
+@model EmployeeManagement.Pages.Employees.IndexModel
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6 fw-bold">Employees</h1>
+    <a asp-page="Create" class="btn btn-primary px-4 shadow-sm">+ Create New Employee</a>
+</div>
+
+<!-- Live Search Input Box (JavaScript Filter) -->
+<div class="card mb-4 shadow-sm border-0">
+    <div class="card-body p-3">
+        <input type="text" id="jsTableSearch" class="form-control form-control-lg" placeholder="🔍 Live Search Employees (JavaScript Filter)...">
+    </div>
+</div>
+
+<!-- Employees Table -->
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0" id="employeesTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 80px;" class="text-center">Photo</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Job Title</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+            @foreach (var item in Model.Employee) {
+                    <tr>
+                        <!-- Image Column -->
+                        <td class="text-center">
+                            @if (!string.IsNullOrEmpty(item.ProfileImagePath))
+                            {
+                                <img src="~/images/@item.ProfileImagePath" 
+                                     asp-append-version="true" 
+                                     class="rounded-circle shadow-sm" 
+                                     width="45" 
+                                     height="45" 
+                                     style="object-fit: cover;" 
+                                     alt="Profile"
+                                     onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=@Uri.EscapeDataString(item.FullName)&background=random';" />
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary font-monospace fw-normal p-2">No Photo</span>
+                            }
+                        </td>
+                        <td class="fw-semibold">
+                            @Html.DisplayFor(modelItem => item.FullName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Email)
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">@(item.Department?.Name ?? "-")</span>
+                        </td>
+                        <td>
+                            @(item.JobTitle?.Title ?? "-")
+                        </td>
+                        <td class="text-center">
+                            <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+                            <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-info me-1">Details</a>
+                            <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+            }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<!-- Pagination Controls -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div>
+        <a asp-page="./Index"
+           asp-route-pageIndex="@(Model.PageIndex - 1)"
+           class="btn btn-outline-primary @prevDisabled">
+            &laquo; Previous
+        </a>
+        <a asp-page="./Index"
+           asp-route-pageIndex="@(Model.PageIndex + 1)"
+           class="btn btn-outline-primary ms-2 @nextDisabled">
+            Next &raquo;
+        </a>
+    </div>
+    <span class="text-muted fw-bold">Page @Model.PageIndex of @Model.TotalPages</span>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('jsTableSearch');
+            const tableRows = document.querySelectorAll('#employeesTable tbody tr');
+
+            if (searchInput) {
+                searchInput.addEventListener('keyup', function () {
+                    const query = this.value.toLowerCase().trim();
+
+                    tableRows.forEach(row => {
+                        const rowText = row.textContent.toLowerCase();
+                        if (rowText.includes(query)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+}
